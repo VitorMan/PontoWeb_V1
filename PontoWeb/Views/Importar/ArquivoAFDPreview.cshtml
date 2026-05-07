@@ -1,0 +1,19 @@
+﻿@model PontoWeb.ViewModels.ImportacaoAFDViewModel
+
+
+
+
+<textArea wrap="hard" disabled class="preview-box">
+    @if (Model.LinhasPreview != null)
+    {
+        
+        @foreach (var linha in Model.LinhasPreview)
+        {
+            @linha.Insert(linha.Count(), "\n")
+           // @linha
+        }
+    }
+</textArea>
+<div class="preview-footer">
+    <span>@Model.TotalLinhas Linhas - @Model.TamanhoBytes bytes</span>
+</div>

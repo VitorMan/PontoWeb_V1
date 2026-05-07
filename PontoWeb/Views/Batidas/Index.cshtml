@@ -1,0 +1,303 @@
+﻿@model PontoWeb.ViewModels.CartaoPontoVM    
+
+    <div class="table-wrapper">
+        <table>
+        <form method="post">
+            <thead>
+                <tr></tr>
+                <tr>
+                    <th colspan="3">
+                        <label class="data">Data Inicial</label>
+                        <input asp-for="DataInicio" value="@DateTime.Now.Date.ToString("yyyy-MM-dd")" name="Inicial" class="data" type="date" />
+                    </th>
+                    <th colspan="3">
+                        <label class="data">Data Final</label>
+                        <input asp-for="DataFim" value="@DateTime.Now.Date.ToString("yyyy-MM-dd")" name="Final" class="data" type="date" />
+                    </th>
+                    @* <th colspan="3">
+                        <label  id="matricula" class="matricula">
+                            Matricula
+                        </label>
+                        <input disabled class="matricula" type="text" maxlength="5" size="7" />
+                    </th> *@
+                    <th colspan="10">
+                        <label>
+                            Funcionário
+                        </label>
+                        <select name="FuncionarioId" asp-for="FuncionarioId" asp-items="ViewBag.Funcionarios">
+                            
+                        </select>
+                    </th>
+                    <th colspan="1">
+                        <input asp-action="Atualizar" id="atualizar" class="btn-add" type="submit" value="Atualizar"/>
+                    </th>
+                </tr>
+            </form>
+            <tr></tr>
+    </table>
+    <div id="CartaoPonto">
+
+        <table>
+        <form id="formulario" method="post" >
+            <thead>
+                <tr>
+                    <th colaspan="3">
+                                <input class="btn-add" asp-action="Edit" type="submit" id="salvar" value="Salvar" />
+                    </th>
+                </tr>
+                <tr>
+                    <th>
+                        Data
+                    </th>
+                    @for (int n = 1; n < 6; n++)
+                    {
+                        <th>
+                            Entrada @n
+                        </th>
+                        <th>
+                            Saida @n
+                        </th>
+                    }
+                    <th>
+                        Compen sado
+                    </th>
+                    <th>
+                        Almoço Livre
+                    </th>
+                    <th>
+                        Folga
+                    </th>
+                    <th>
+                        Neutro
+                    </th>
+            
+                </tr>
+            </thead>
+
+                <tbody>
+                @* @if(true){ *@
+                    @for(int i = 0; i < Model.Dias.Count ;i++)
+                    {
+                            var item = Model.Dias[i];
+                            <tr>
+                            
+                            <input type="hidden"  asp-for="FuncionarioId"/>
+
+                            <td style="border: 2px solid #e0e0e0; ">
+                                <label name="Batidas[i].Data">
+                                    @item.Data  @item.DiaSemana
+                                </label>
+                                <input style="display:none;" asp-for="@Model.Dias[i].Data" />
+                            </td>
+                            <td class="editavel" contenteditable="true" onkeypress="return this.innerText.length < 5;" size="5">
+                                    @if (!item.E1.Equals(TimeOnly.MinValue) || item.E1 == null)
+                                    {
+                                        @item.E1
+                                    }
+
+                                </td>
+                                <td style="display:none;">
+                                    <input class="inputs" style="display:none;" asp-for="Dias[i].E1" type="time" />
+                                    </td>
+                                <td class="editavel" contenteditable="true" onkeypress="return this.innerText.length < 5;" size="5">
+                                    @if (!item.S1.Equals(TimeOnly.MinValue) || item.S1 == null)
+                                    {
+                                        @item.S1
+                                    }
+                        
+                                </td>
+                                <td style="display:none;">
+                                    <input  class="inputs" style="display:none;" asp-for="Dias[i].S1"   type="time" />
+                                    </td>
+                                <td class="editavel" contenteditable="true" onkeypress="return this.innerText.length < 5;" size="5">
+                                    @if (!item.E2.Equals(TimeOnly.MinValue) || item.E2 == null)
+                                    {
+                                        @item.E2
+                                    }
+                                    </td>
+                                <td style="display:none;"> <input class="inputs" style="display:none;" asp-for="Dias[i].E2" type="time" /> </td>
+                    
+                                <td class="editavel" contenteditable="true" onkeypress="return this.innerText.length < 5;" size="5">
+                                    @if (!item.S2.Equals(TimeOnly.MinValue) || item.S2 == null)
+                                    {
+                                        @item.S2
+                                    }
+                    
+                                </td>
+                                <td style="display:none;"> <input class="inputs" style="display:none;" asp-for="Dias[i].S2" type="time" /> </td>
+                                <td class="editavel" contenteditable="true" onkeypress="return this.innerText.length < 5;" size="5">
+                                    @if (!item.E3.Equals(TimeOnly.MinValue) || item.E3 == null)
+                                    {
+                                        @item.E3
+                                    }
+                    
+                                </td>
+                                <td style="display:none;"> <input class="inputs" style="display:none;" asp-for="Dias[i].E3" type="time" /> </td>
+                                <td class="editavel" contenteditable="true" onkeypress="return this.innerText.length < 5;" size="5">
+                                    @if (!item.S3.Equals(TimeOnly.MinValue) || item.S3 == null)
+                                    {
+                                        @item.S3
+                                    }
+                    
+                                </td>
+                                <td style="display:none;"> <input class="inputs" style="display:none;" asp-for="Dias[i].S3" type="time" /> </td>
+                                <td class="editavel" contenteditable="true" onkeypress="return this.innerText.length < 5;" size="5">
+                                    @if (!item.E4.Equals(TimeOnly.MinValue) || item.E4 == null)
+                                    {
+                                        @item.E4
+                                    }
+                    
+                                </td>
+                                <td style="display:none;"> <input class="inputs" style="display:none;" asp-for="Dias[i].E4" type="time" /> </td>
+                                <td class="editavel" contenteditable="true" onkeypress="return this.innerText.length < 5;" size="5">
+                                    @if (!item.S4.Equals(TimeOnly.MinValue) || item.S4 == null)
+                                    {
+                                        @item.S4
+                                    }
+                    
+                                </td>
+                                <td style="display:none;"> <input class="inputs" style="display:none;" asp-for="Dias[i].S4" type="time" /> </td>
+                                <td class="editavel" contenteditable="true" onkeypress="return this.innerText.length < 5;" size="5">
+                                    @if (!item.E1.Equals(TimeOnly.MinValue) || item.E5 == null)
+                                    {
+                                        @item.E5
+                                    }
+                    
+                                </td>
+                                <td style="display:none;"> <input class="inputs" asp-for="Dias[i].E5" type="time" /> </td>
+                                <td class="editavel" contenteditable="true" onkeypress="return this.innerText.length < 5;" size="5">
+                                    @if (!item.S5.Equals(TimeOnly.MinValue) || item.S5 == null)
+                                    {
+                                        @item.S5
+                                    }
+                    
+                                </td>
+                                <td style="display:none;"> <input class="inputs" style="display:none;" asp-for="Dias[i].S5" type="time" /> </td>
+                                <td class="check">
+                                    <input type="checkbox" asp-for="Dias[i].Compensado"  />
+                                </td>
+                                <td class="check">
+                                    <input type="checkbox" asp-for="Dias[i].AlmocoLivre"  />
+                                </td>
+                                <td class="check">
+                                    <input type="checkbox" asp-for="Dias[i].Folga" name="Batidas[i].Folga" />
+                                </td>
+                                <td class="check">
+                                    <input type="checkbox" asp-for="Dias[i].Neutro" name="Batidas[i].Neutro" />
+                                </td>
+                            </tr>
+                            @* i++; *@
+                        }
+                    @* } *@
+                    </tbody>
+                </form>
+            </table>
+        
+    </div>
+</div>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        function placeCaretAtEnd(el) {
+            el.focus();
+            const range = document.createRange();
+            const sel = window.getSelection();
+            range.selectNodeContents(el);
+            range.collapse(false);
+            sel.removeAllRanges();
+            sel.addRange(range);
+        }
+    
+        const teclasPermitidas = ['Backspace', 'Tab', 'ArrowLeft', 'ArrowRight', 'Delete'];
+
+        const celulas = document.querySelectorAll(".editavel");
+        const inputs = document.querySelectorAll(".inputs");
+
+
+        celulas.forEach((cada, index) => {
+            // 1. EVENTO INPUT
+            cada.addEventListener('input', function (e) {
+
+                let numbers = this.innerText.replace(/\D/g, "");
+                if (numbers.length > 4) numbers = numbers.substring(0, 4);
+
+                let text = numbers;
+                if (numbers.length >= 3) {
+                    text = numbers.slice(0, 2) + ":" + numbers.slice(2);
+                }
+
+                if (this.innerText !== text) {
+                    this.innerText = text;
+                    placeCaretAtEnd(this);
+                }
+            });
+
+            // 2. EVENTO KEYDOWN
+            cada.addEventListener('keydown', function (e) {
+                
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+
+                    if(this.innerText.length < 5){
+                        alert("Digite um Horario Válido")
+                        return;
+                    }else{
+                        let proxima = celulas[index + 1];
+                        if (proxima) proxima.focus();
+                        else this.blur();
+                        return;
+                    }
+                }
+                if(e.key === 'Tab'){
+                    e.preventDefault();
+
+                    if(this.innerText.length < 5){
+                        alert("Digite um Horario Válido")
+                        return;
+                    }else{
+                        let proxima = celulas[index + 1];
+                        if (proxima) proxima.focus();
+                        else this.blur();
+                        return;
+                    }
+                }
+
+            });
+            cada.addEventListener('blur', function(){
+                inputs[index].value = this.innerText;
+                console.log(`Input ${index} atualizado para: ${this.innerText}`);
+                    console.log(`Valor do input é: ${inputs[index].value}`);
+                
+                // const inputCorrespondente = this.parentElement.querySelector(".inputs");
+        
+                // if (inputCorrespondente) {
+                //     inputCorrespondente.value = this.innerText;
+                //     console.log("Sincronizado com sucesso!");
+                // }
+            });
+        }); //fim forEach
+    });//fim dom Content Loaded
+    @* // 3. EVENTO DE SALVAR
+    const salvar = document.getElementById("salvar");
+    if (salvar) {
+        salvar.addEventListener("click", async function (evento) {
+            evento.preventDefault();
+            const formElement = document.getElementById('formulario');
+            const formData = new FormData(formElement);
+
+            try {
+                const resposta = await fetch('/Batidas/Edit', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (resposta.ok) alert('Cartão salvo com sucesso!');
+                else alert('Erro ao salvar os dados.');
+            } catch (erro) {
+                console.error('Erro de conexão:', erro);
+            }
+        });
+    } *@
+
+        
+</script>
+

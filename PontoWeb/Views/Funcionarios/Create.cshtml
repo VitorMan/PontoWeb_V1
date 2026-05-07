@@ -1,0 +1,277 @@
+﻿@model PontoWeb.Models.FuncionariosModel
+
+<form asp-action="Create" method="post">
+
+    <div class="card">
+
+        <div class="card-header">
+            <h3>FUNCIONÁRIO</h3>
+        </div>
+
+        <div class="card-body">
+
+            <h4>DADOS DE IDENTIFICAÇÃO</h4>
+
+            <div class="form-grid">
+
+                <div>
+                    <label asp-for="Nome"></label>
+                    <input asp-for="Nome" class="form-control" />
+                    <span asp-validation-for="Nome"></span>
+                </div>
+
+                <div>
+                    <label asp-for="Cpf"></label>
+                    <input asp-for="Cpf" class="form-control" />
+                </div>
+
+                <div>
+                    <label>Matrícula</label>
+                    <input asp-for="Matricula" class="form-control" />
+                </div>
+
+                <div>
+                    <label>PIS/PASEP</label>
+                    <input asp-for="Pis" class="form-control" />
+                </div>
+
+                <div>
+                    <label>Email</label>
+                    <input asp-for="Email" class="form-control" />
+                </div>
+
+            </div>
+
+            <hr />
+
+            <h4>DADOS GERAIS</h4>
+
+            <div class="form-grid">
+                <div>
+                    <label>Empresa</label>
+                    <select asp-for="EmpresaId"
+                            asp-items="ViewBag.Empresas"
+                            class="form-control">
+                    </select>
+                </div>
+
+                <div>
+                    <label>Horário</label>
+                    <select asp-for="HorarioId"
+                            asp-items="ViewBag.Horarios"
+                            class="form-control">
+                    </select>
+                </div>
+
+                <div>
+                    <label>Função</label>
+                    <select id="cargoSelect" asp-for="CargoId"
+                            asp-items="ViewBag.Cargos"
+                            class="form-control">
+                    </select>
+                    <button type="button"
+                            class="btn btn-secondary"
+                            onclick="abrirModalCargo()">
+                        +
+                    </button>
+                </div>
+
+                <div>
+                    <label>Departamento</label>
+                    <select id="DepartamentoId" asp-for="DepartamentoId"
+                            asp-items="ViewBag.Departamentos"
+                            class="form-control">
+                    </select>
+                    <button type="button"
+                            class="btn btn-secondary"
+                            onclick="abrirModalDepartamento()">
+                        +
+                    </button>
+                </div>
+
+                <div>
+                    <label>Admissão</label>
+                    <input asp-for="DataAdmissao" type="date" class="form-control" />
+                </div>
+
+                <div>
+                    <label>Demissão</label>
+                    <input asp-for="DataDemissao" type="date" class="form-control" />
+                </div>
+
+                <div>
+                    <label>Data Nascimento</label>
+                    <input asp-for="DataNascimento" type="date" class="form-control" />
+                </div>
+
+                <div>
+                    <label>Ativo</label>
+                    <input asp-for="Ativo" type="hidden" value="true"/>
+                </div>
+
+            </div>
+
+            <hr />
+
+            <h4>ENDEREÇO</h4>
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Rua</label>
+                    <input asp-for="Endereco.EnderecoCompleto" class="form-control" />
+                </div>
+
+                <div>
+                    <label>Número</label>
+                    <input asp-for="Endereco.Numero" class="form-control" />
+                </div>
+
+                <div>
+                    <label>Bairro</label>
+                    <input asp-for="Endereco.Bairro" class="form-control" />
+                </div>
+
+                <div>
+                    <label>Cidade</label>
+                    <input asp-for="Endereco.Cidade" class="form-control" />
+                </div>
+
+                <div>
+                    <label>Estado</label>
+                    <input asp-for="Endereco.Estado" class="form-control" />
+                </div>
+
+                <div>
+                    <label>CEP</label>
+                    <input asp-for="Endereco.Cep" class="form-control" />
+                </div>
+
+            </div>
+
+            <hr />
+
+            <div class="form-footer">
+
+                <button type="submit" class="btn-salvar">
+                    Salvar
+                </button>
+
+                <a asp-action="Index" class="btn-cancelar">
+                    Cancelar
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+
+</form>
+<div id="modalCargo" class="modal">
+
+    <div class="modal-content">
+
+        <h4>Novo Cargo</h4>
+
+        <input id="novoCargoNome" class="form-control" placeholder="Nome do cargo">
+
+        <br>
+
+        <button onclick="salvarCargo()" class="btn btn-primary">
+            Salvar
+        </button>
+
+        <button onclick="fecharModalCargo()" class="btn btn-secondary">
+            Cancelar
+        </button>
+
+    </div>
+</div>
+
+<div id="modalDepartamento" class="modal">
+
+    <div class="modal-content">
+
+        <h4>Novo Departamento</h4>
+
+        <input id="novoDepartamentoNome" class="form-control" placeholder="Nome do departamento">
+
+        <br>
+
+        <button onclick="salvarDepartamento()" class="btn btn-primary">
+            Salvar
+        </button>
+
+        <button onclick="fecharModalDepartamento()" class="btn btn-secondary">
+            Cancelar
+        </button>
+
+    </div>
+</div>
+<script>
+      //MODAL DE CARGO 
+    function abrirModalCargo(){
+        document.getElementById("modalCargo").style.display = "block";
+    }
+
+    function fecharModalCargo(){
+        document.getElementById("modalCargo").style.display = "none";
+    }
+
+    function salvarCargo(){
+
+        let nome = document.getElementById("novoCargoNome").value;
+
+        fetch('/Funcionarios/CreateAjaxCargo',{
+
+            method:'POST',
+            headers:{
+            'Content-Type':'application/json'
+            },body:JSON.stringify({Descricao:nome})
+
+        }).then(r=>r.json())
+        .then(data=>{
+             let select = document.getElementById("cargoSelect");
+             let option = new Option(data.descricao,data.id);
+             select.add(option);
+             select.value = data.id;
+
+             fecharModalCargo();
+
+         });
+
+    }
+
+    //MODAL DE DEPARTAMENTO
+    function abrirModalDepartamento(){
+        document.getElementById("modalDepartamento").style.display = "block";
+    }
+
+    function fecharModalDepartamento(){
+        document.getElementById("modalDepartamento").style.display = "none";
+    }
+
+    function salvarDepartamento(){
+
+        let nome = document.getElementById("novoDepartamentoNome").value;
+
+        fetch('/Funcionarios/CreateAjaxDept',{
+
+            method:'POST',
+            headers:{
+            'Content-Type':'application/json'
+            },body:JSON.stringify({Descricao:nome})
+
+        }).then(r=>r.json())
+        .then(data=>{
+             let select = document.getElementById("DepartamentoId");
+             let option = new Option(data.descricao,data.id);
+             select.add(option);
+             select.value = data.id;
+
+             fecharModalDepartamento();
+
+         });
+
+    }
+</script>

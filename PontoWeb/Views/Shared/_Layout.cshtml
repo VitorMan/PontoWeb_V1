@@ -1,0 +1,131 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - PontoWeb</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/BarraLateral.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/PontoWeb.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/Index.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/View.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/TabelaHorarios.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/CartaoPonto.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/Importar.css" asp-append-version="true" />
+
+
+
+</head>
+<body>
+    <header class="sidebar">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                
+                <span>Sistema de Ponto</span>
+            </div>
+
+            <ul class="menu">
+                <li class="menu-item">
+                    <a href="@Url.Action("Index", "Home")">
+                        <span class="icone">🏠 </span>
+                        <span class="text">Página Inicial</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href ="#" id="cadastro">
+                        <span class="icone">📝</span>
+                        <span class="text">Cadastro</span>
+                    </a>
+                    <ol class="menu-list">
+                        <li class="submenu-item">
+                            <a href ="@Url.Action("Index", "Empresas")">
+                                <span class="icone">🏢 </span>
+                                <span class="text">Empresas</span>
+                            </a>
+                        </li>
+                        <li class="submenu-item">
+                            <a href="@Url.Action("Index", "Horarios")">
+                                <span class="icone">⏱</span>
+                                <span class="text">Horários</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="@Url.Action("Index", "Funcionarios")">
+                                <span class="icone">👤 </span>
+                                <span class="text">Funcionários</span>
+                            </a>
+                        </li>
+                    </ol>
+                </li>
+                <li class="menu-item">
+                    
+                    <a href="#">
+                        <span class="icone">⌚ </span>
+                        <span class="text"> Batidas </span>
+                    </a>
+                    <ol class="menu-list">
+                        <a href="@Url.Action("Index", "Batidas")">
+                            <span class="icone">⌚ </span>
+                            <span class="text"> Cartão Ponto </span>
+                        </a>
+                        <a href="@Url.Action("Importar", "Importar")">
+                            <span class="icone">⌚ </span>
+                            <span class="text"> Importar Batidas </span>
+                        </a>
+                    </ol>
+                </li>
+                <li class="menu-item">
+                    <a href="#">
+                        <span class="icone">📄 </span>
+                        <span class="text">Relatórios</span>
+                    </a>
+                    <ol class="menu-list">
+                        <a href="@Url.Action("Index", "Calculos")">
+                            <span class="icone"></span>
+                            <span class="text">Cálculos</span>
+                        </a>
+                    </ol>
+                </li>
+                <li class="menu-item">
+                    <a href="#">
+                        <span class="icone">⚙️</span>
+                        <span class="text">Manutenções</span>
+                    </a>
+                    <ol class="menu-list">
+                        <a href="@Url.Action("Index", "Calculos")">
+                            <span class="icone"></span>
+                            <span class="text">Recalcular</span>
+                        </a>
+                    </ol>
+                </li>
+            </ul>
+            
+            <div class="sidebar-footer">
+                
+                @* <a onclick="toggleSidebar()"> *@
+                <a> 
+                    <span class="icone">👁️‍🗨️</span>
+                    <span class="text">Ocultar</span>
+                </a>
+            </div>
+        </aside>
+    </header>
+    <div class="container">
+        <!-- SIDEBAR -->
+        
+
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+
+</html>

@@ -1,0 +1,126 @@
+﻿body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+}
+
+.sidebar {
+    width: 250px;
+    min-height: 100vh;
+    background: #1f2a38;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    transition: 0.3s;
+}
+
+.sidebar-header {
+    padding: 20px;
+    background: #16202b;
+    border-bottom: 1px solid #2e3c4f;
+}
+
+    .sidebar-header h2 {
+        margin: 0;
+        font-size: 20px;
+    }
+
+.subtitle {
+    font-size: 12px;
+    color: #9aa7b5;
+}
+/**
+
+
+    HIERARQUIA: 
+    menu
+        menu-item
+            menu-list
+                submenu-item
+
+*/
+
+.menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex: 1;
+}
+    .menu li {
+        border-bottom: 1px solid #2e3c4f;
+    }
+
+    .menu a {
+        display: block;
+        padding: 14px 20px;
+        color: #d1d8e0;
+        text-decoration: none;
+        font-size: 14px;
+    }
+.menu a:hover {
+    background: #2a3a4f;
+    color: #fff;
+}
+.menu-item{
+    display: block;
+}
+.menu-list {
+    display: none;
+    background: #243445;
+    list-style: none;
+}
+.submenu-item {
+    display: block;
+}
+
+
+
+.icon {
+    margin-right: 10px;
+}
+
+
+
+.menu-item:hover .menu-list {
+    display: block;
+}
+
+
+
+.sidebar-footer {
+    padding: 15px;
+    background: #16202b;
+    text-align: center;
+}
+
+    .sidebar-footer button {
+        width: 100%;
+        padding: 8px;
+        background: #2f80ed;
+        border: none;
+        color: white;
+        cursor: pointer;
+        border-radius: 4px;
+    }
+
+        .sidebar-footer button:hover {
+            background: #1c60c2;
+        }
+.icone,.text{
+    cursor:pointer
+}
+.sidebar.collapsed {
+    width: 50px;
+}
+    .sidebar.collapsed .text
+    {
+        opacity: 0;
+        pointer-events: none;
+    }
+    .sidebar.collapsed .menu-item {
+        pointer-events: none;
+        text-decoration: none;
+    }
+    .sidebar.collapsed .menu li a{
+        justify-content: center;
+    }

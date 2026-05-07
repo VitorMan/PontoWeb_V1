@@ -1,0 +1,229 @@
+﻿@model PontoWeb.ViewModels.CartaoPontoVM
+<table>
+    <thead>
+        <tr>
+            <th colaspan="3">
+                <input class="btn-add" type="button" id="salvar" value="Salvar" asp-rout-id="@Model.FuncionarioId"/>
+            </th>
+        </tr>
+        <tr>
+            <th>
+                Data
+            </th>
+            @for(int n = 1; n < 6; n++)
+            {
+                <th>
+                    Entrada @n
+                </th>
+                <th>
+                    Saida @n
+                </th>
+            }
+            <th>
+                Compen sado
+            </th>
+            <th>
+                Almoço Livre
+            </th>
+            <th>
+                Folga
+            </th>
+            <th>
+                Neutro
+            </th>
+            
+        </tr>
+    </thead>
+    <form id="formulario" method="post">
+
+    <tbody>
+        @foreach(var item in Model.Dias){
+            <tr>
+                <input type="hidden" name="FuncionarioId" value="@Model.FuncionarioId" />
+
+                <td style ="border: 2px solid #e0e0e0; ">
+                    <label   name="Batidas[i].Data">
+                        @item.Data  @item.DiaSemana
+                        </label>
+                </td>
+                <td class="editavel" contenteditable="true" onkeypress="return this.innerText.length < 5;" size="5">
+                    @if (!item.E1.Equals(TimeOnly.MinValue) || item.E1 == null)
+                    {
+                        @item.E1
+                            
+                    }
+                    <td style="display:none;" >
+                        <input style="display:none;"  name="Batidas[i].E1" type="time" value=@item.E1 />
+                        </td>
+                <td class="editavel" contenteditable="true" onkeypress="return this.innerText.length < 5;" size="5">
+                    @if (!item.S1.Equals(TimeOnly.MinValue) || item.S1 == null)
+                    {
+                        @item.S1
+                    }
+                        
+                            <input style="display:none;"  name="Batidas[i].S1" type="time" />
+                            </td>
+                <td class="editavel" contenteditable="true" onkeypress="return this.innerText.length < 5;" size="5">
+                    @if (!item.E2.Equals(TimeOnly.MinValue) || item.E2 == null)
+                    {
+                        @item.E2
+                    }
+                </td>
+                    
+                        <input style="display:none;"  name="Batidas[i].E2" type="time" />
+                <td class="editavel" contenteditable="true" onkeypress="return this.innerText.length < 5;" size="5">
+                    @if (!item.S2.Equals(TimeOnly.MinValue) || item.S2 == null)
+                    {
+                        @item.S2
+                    }
+                    
+                        <input style="display:none;"  name="Batidas[i].S2" type="time" />
+                    </td>
+                <td class="editavel" contenteditable="true" onkeypress="return this.innerText.length < 5;" size="5">
+                    @if (!item.E3.Equals(TimeOnly.MinValue) || item.E3 == null)
+                    {
+                        @item.E3
+                    }
+                    
+                        <input style="display:none;"  name="Batidas[i].E3" type="time" />
+                    </td>
+                <td class="editavel" contenteditable="true" onkeypress="return this.innerText.length < 5;" size="5">
+                    @if (!item.S3.Equals(TimeOnly.MinValue) || item.S3 == null)
+                    {
+                        @item.S3
+                    }
+                    
+                        <input style="display:none;"  name="Batidas[i].S3" type="time" />
+                    </td>
+                <td class="editavel" contenteditable="true" onkeypress="return this.innerText.length < 5;" size="5">
+                    @if (!item.E4.Equals(TimeOnly.MinValue) || item.E4 == null)
+                    {
+                        @item.E4
+                    }
+                    
+                        <input style="display:none;"  name="Batidas[i].E4" type="time" />
+                    </td>
+                <td class="editavel" contenteditable="true" onkeypress="return this.innerText.length < 5;" size="5">
+                    @if (!item.S4.Equals(TimeOnly.MinValue) || item.S4 == null)
+                    {
+                        @item.S4
+                    }
+                    
+                        <input style="display:none;"  name="Batidas[i].S4" type="time" />
+                    </td>
+                <td class="editavel" contenteditable="true" onkeypress="return this.innerText.length < 5;" size="5">
+                    @if (!item.E1.Equals(TimeOnly.MinValue) || item.E5 == null)
+                    {
+                        @item.E5
+                    }
+                    
+                        <input style="display:none;"  name="Batidas[i].E5" type="time" />
+                    </td> 
+                <td class="editavel" contenteditable="true" onkeypress="return this.innerText.length < 5;" size="5">
+                    @if (!item.S5.Equals(TimeOnly.MinValue) || item.S5 == null)
+                    {
+                        @item.S5
+                    }
+                    
+                        <input style="display:none;"  name="Batidas[i].S5" type="time" />
+                    </td>
+                <td class="check">
+                    <input type="checkbox" name="Batidas[i].Compensado"/>
+                    </td>
+                <td class="check">
+                    <input type="checkbox" name="Batidas[i].AlmocoLivre"/>
+                    </td>
+                <td class="check">
+                    <input type="checkbox" name="Batidas[i].Folga" />
+                    </td>
+                <td class="check">
+                    <input type="checkbox" name="Batidas[i].Neutro" />
+                    </td>
+            </tr>
+        }
+    </tbody>
+    </form>
+</table>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        function placeCaretAtEnd(el) {
+            el.focus();
+            const range = document.createRange();
+            const sel = window.getSelection();
+            range.selectNodeContents(el);
+            range.collapse(false);
+            sel.removeAllRanges();
+            sel.addRange(range);
+        }
+    });
+
+    const celulas = document.querySelectorAll(".editavel");
+
+    celulas.forEach((cada, index) => {
+        // Evento de Clique
+        cada.addEventListener("click", function () {
+            console.log("Pegou click");
+        });
+
+        // 1. EVENTO INPUT
+        cada.addEventListener('input', function (e) {
+            let numbers = this.innerText.replace(/\D/g, "");
+            if (numbers.length > 4) numbers = numbers.substring(0, 4);
+
+            let text = numbers;
+            if (numbers.length >= 3) {
+                text = numbers.slice(0, 2) + ":" + numbers.slice(2);
+            }
+
+            if (this.innerText !== text) {
+                this.innerText = text;
+                placeCaretAtEnd(this);
+            }
+
+            const tdEscondida = this.nextElementSibling;
+            if (tdEscondida) {
+                const inputEscondido = tdEscondida.querySelector("input");
+                if (inputEscondido) inputEscondido.value = text;
+            }
+        });
+
+        // 2. EVENTO KEYDOWN
+        cada.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                const proxima = celulas[index + 1];
+                if (proxima) proxima.focus();
+                else this.blur();
+                return;
+            }
+            const teclasPermitidas = ['Backspace', 'Tab', 'ArrowLeft', 'ArrowRight', 'Delete'];
+            if (!/[0-9]/.test(e.key) && !teclasPermitidas.includes(e.key) && !e.ctrlKey) {
+                e.preventDefault();
+            }
+        });
+    });
+
+    // 3. EVENTO DE SALVAR
+    const salvar = document.getElementById("salvar");
+    if (salvar) {
+        salvar.addEventListener("click", async function (evento) {
+            evento.preventDefault();
+            const formElement = document.getElementById('formulario');
+            const formData = new FormData(formElement);
+
+            try {
+                const resposta = await fetch('/Batidas/Edit', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (resposta.ok) alert('Cartão salvo com sucesso!');
+                else alert('Erro ao salvar os dados.');
+            } catch (erro) {
+                console.error('Erro de conexão:', erro);
+            }
+        });
+    }
+</script>
+

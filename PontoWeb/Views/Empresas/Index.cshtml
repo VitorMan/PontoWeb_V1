@@ -1,0 +1,73 @@
+﻿@model PontoWeb.ViewModels.EmpresasIndexVM
+
+@{
+    
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@{
+    ViewData["Title"] = "Empresas";
+}
+
+<div class="list-container">
+
+    <!-- HEADER -->
+    <div class="list-header">
+        <div class="title">
+            <span class="icon">🏢</span>
+            <h2>EMPRESAS</h2>
+        </div>
+
+        <div class="actions">
+            <a asp-action="Create" class="btn btn-add">＋</a>
+            <button form="delete" asp-action="Delete" type="submit" onclick="return confirm('Tem certeza que deseja Excluir ?')"  class="btn btn-delete">－</button>
+        </div>
+    </div>
+    <div class="table-wrapper">
+        <table class="table-list">
+            <thead>
+                <tr>
+                    <th class="check">
+
+                    </th>
+                    <th>
+                        NomeFantasia)
+                    </th>
+                    <th>
+                        CNPJ/CPF
+                    </th>
+                    <th>
+                        N° de Folha
+                    </th>
+                    <th>
+                        Ativo
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <form id="delete" asp-action="Delete" method="post">
+                    @foreach (var item in Model.Empresas)
+                    {
+                        <tr>
+                            <td>
+                                <input type="checkbox" name="Id" value="@item.Id"/>
+                            </td>
+                            <td>
+                                <a class="Edit" asp-action="Edit" asp-route-id="@item.Id"> @item.Nome </a>
+                            </td>
+                            <td>
+                                @item.CNPJ
+                            </td>
+                            <td>
+                               @item.NFolha
+                            </td>
+                            <td>
+                                @item.Situacao
+                            </td>
+                        </tr>
+                    }
+                </form>
+            </tbody>
+        </table>
+    </div>
+</div>

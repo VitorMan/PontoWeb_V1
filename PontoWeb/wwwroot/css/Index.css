@@ -1,0 +1,115 @@
+﻿.list-container {
+    background: #f2f3f5;
+    padding: 20px;
+}
+
+/* HEADER */
+.list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+    .list-header .title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .list-header h2 {
+        font-size: 14px;
+        font-weight: 600;
+        color: #555;
+    }
+
+.actions .btn {
+    border: none;
+    padding: 6px 12px;
+    margin-left: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 3px;
+}
+
+.btn-add {
+    background: #5bc0de;
+    color: white;
+}
+
+.btn-delete {
+    background: #d9534f;
+    color: white;
+}
+
+/* FILTROS */
+.list-filters {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: #666;
+}
+
+    .list-filters select,
+    .search-box input {
+        padding: 4px;
+        margin-left: 5px;
+    }
+
+/* TABELA */
+.table-wrapper {
+    background: white;
+    border: 1px solid #ddd;
+}
+
+.table-list {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    background: #f7f7f7;
+    padding: 8px;
+    border: 1px solid #eee;
+    text-align: left;
+}
+
+
+    /*.table-list thead {
+        background: #f7f7f7;
+    }*/
+    .check{
+        width:auto;
+    }
+    /*.table-list th,
+    .table-list td {
+        padding: 8px;
+        border: 1px solid #eee;
+        text-align: left;
+    }*/
+
+    .table-list tbody tr:hover {
+        background: #f2f8fb;
+    }
+
+/* PAGINAÇÃO */
+.pagination {
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #777;
+}
+
+.pages button {
+    padding: 4px 8px;
+    border: 1px solid #ccc;
+    background: white;
+    cursor: pointer;
+    margin-left: 3px;
+}
+
+    .pages button.active {
+        background: #5bc0de;
+        color: white;
+        border-color: #5bc0de;
+    }

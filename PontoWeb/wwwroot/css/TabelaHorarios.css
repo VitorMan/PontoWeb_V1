@@ -1,0 +1,59 @@
+﻿.card {
+    border: 1px solid #ccc;
+    background: #f8f8f8;
+    padding: 15px;
+}
+
+.card-header {
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.form-top {
+    display: grid;
+    grid-template-columns: 200px 400px;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.tabela-horario {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+    .tabela-horario th {
+        background: #e5e5e5;
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    .tabela-horario td {
+        border: 1px solid #ddd;
+        padding: 5px;
+    }
+
+    .tabela-horario input {
+        width: 80px;
+    }
+
+.tol {
+    width: 40px;
+    text-align: center;
+}
+
+.form-footer {
+    margin-top: 20px;
+}
+
+.btn-salvar {
+    background: #58b5cc;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+}
+
+.btn-cancelar {
+    padding: 8px 20px;
+    background: #ddd;
+    text-decoration: none;
+}

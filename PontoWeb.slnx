@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+  </Folder>
+  <Project Path="PontoWeb/PontoWeb.csproj" />
+  <Project Path="Testes/Testes.csproj" Id="3e835043-2e72-4737-9a0a-1f8517f202a7" />
+</Solution>

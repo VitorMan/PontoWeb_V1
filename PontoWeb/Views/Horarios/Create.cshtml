@@ -1,0 +1,256 @@
+﻿@model List<PontoWeb.Models.HorariosModel>
+
+<h1>Create</h1>
+
+<h4>HORÁRIOS</h4>
+<hr />
+
+<form asp-action="Create" method="post">
+
+<div class="card">
+
+<div class="card-header">
+    <h3>HORÁRIO</h3>
+</div>
+
+    <div class="card-body">
+        <div class="form-top">
+            <div class="form-row">
+                <label style="width:auto; margin-inline:10px;">Número  </label>
+                    <input style="width:150px;" type="text" class="form-control" name="horariosModel[0].Numero" size="200" />
+            </div>
+
+            <div class="form-row">
+                <label style="width:auto; margin-inline:10px;"> Descrição </label>
+                <input style="width:500px;" name="horariosModel[0].Descricao" class="form-control" />
+            </div>
+        </div>
+
+        <table class="tabela-horario">
+
+            <thead>
+                <tr>
+
+                    <th></th>
+
+                    <th>Entrada 1</th>
+                    <th>Saída 1</th>
+
+                    <th>Entrada 2</th>
+                    <th>Saída 2</th>
+
+                    <th>Entrada 3</th>
+                    <th>Saída 3</th>
+
+                    <th>Entrada 4</th>
+                    <th>Saída 4</th>
+
+                    <th>Entrada 5</th>
+                    <th>Saída 5</th>
+
+                    <th>Tol. Extra</th>
+                    <th>Tol. Falta</th>
+
+                    <th>Compensado</th>
+                    <th>Almoço Livre</th>
+                    <th>Folga</th>
+                    <th>Neutro</th>
+
+                    <th></th>
+                </tr>
+            </thead>
+
+            <tbody>
+                    
+                 @for (@HorariosModel.DiasSemana i = 0;i<=HorariosModel.DiasSemana.domingo;i++) {
+                    
+                    <tr>
+                        <td>@i</td>
+                            <input type="hidden" value="@i" name="horariosModel[@((int)i)].DiaDaSemana" />
+                        @* <td><input name="horariosModel[@((int)i)].Entrada1" /></td> *@
+                        <td class="editavel" contenteditable="true" onkeypress="return this.innerText.length < 5;" size="5">
+                        </td>
+                        <td style="display:none;" > <input  class="input" name="horariosModel[@((int)i)].Entrada1" @* value="@Model[(int)i].Entrada1" *@ /> </td>
+                            
+                        <td class="editavel" contenteditable="true" onkeypress="return this.innerText.length < 5;" size="5">
+                        </td>
+                        <td style="display:none;" > <input class="input" name="horariosModel[@((int)i)].Saida1" @* value="@Model[(int)i].Entrada1" *@ /> </td>
+
+                        <td class="editavel" contenteditable="true" onkeypress="return this.innerText.length < 5;" size="5">
+                        </td>
+                            <td style="display:none;" > <input   class="input" name="horariosModel[@((int)i)].Entrada2" @* value="@Model[(int)i].Entrada1" *@ /> </td>
+                        <td class="editavel" contenteditable="true" onkeypress="return this.innerText.length < 5;" size="5">
+                        </td>
+                            <td style="display:none;" > <input   class="input" name="horariosModel[@((int)i)].Saida2" @* value="@Model[(int)i].Entrada1" *@ /> </td>
+
+                        <td class="editavel" contenteditable="true" onkeypress="return this.innerText.length < 5;" size="5">
+                        </td>
+                            <td style="display:none;" > <input   class="input" name="horariosModel[@((int)i)].Entrada3" @* value="@Model[(int)i].Entrada1" *@ /> </td>
+                        <td class="editavel" contenteditable="true" onkeypress="return this.innerText.length < 5;" size="5">
+                        </td>
+                            <td style="display:none;" > <input   class="input" name="horariosModel[@((int)i)].Saida3" @* value="@Model[(int)i].Entrada1" *@ /> </td>
+
+                        <td class="editavel" contenteditable="true" onkeypress="return this.innerText.length < 5;" size="5">
+                        </td>
+                            <td style="display:none;" > <input   class="input" name="horariosModel[@((int)i)].Entrada4" @* value="@Model[(int)i].Entrada1" *@ /> </td>
+                        <td class="editavel" contenteditable="true" onkeypress="return this.innerText.length < 5;" size="5">
+                        </td>
+                            <td style="display:none;" > <input   class="input" name="horariosModel[@((int)i)].Saida4" @* value="@Model[(int)i].Entrada1" *@ /> </td>
+                        <td class="editavel" contenteditable="true" onkeypress="return this.innerText.length < 5;" size="5">
+                        </td>
+                            <td style="display:none;" > <input   class="input" name="horariosModel[@((int)i)].Entrada5" @* value="@Model[(int)i].Entrada1" *@ /> </td>
+                        <td class="editavel" contenteditable="true" onkeypress="return this.innerText.length < 5;" size="5">
+                        </td>
+                            <td style="display:none;" > <input   class="input" name="horariosModel[@((int)i)].Saida5" @* value="@Model[(int)i].Entrada1" *@ /> </td>
+                        @* Tolerancia *@
+                        <td style="display:none;"> 
+                            <input class="input" name="horariosModel[@((int)i)].ToleranciaExtraMinutos" @* value="@Model[(int)i].Entrada1" *@ />
+                        </td>
+                            <td class="editavel" id="tolerancia" contenteditable="true" onkeypress="return this.innerText.length < 2;">
+                        </td>
+                        <td style="display:none;">
+                            <input class="input" name="horariosModel[@((int)i)].ToleranciaFaltaMinutos" @* value="@Model[(int)i].Entrada1" *@ />
+                        </td>
+                            <td class="editavel" id="tolerancia" contenteditable="true" onkeypress="return this.innerText.length < 2;">
+                        </td>
+                        @* Modos de cálculo *@
+                        <td>
+                            <input type="checkbox" name="horariosModel[@((int)i)].Compensado" class="tol" />
+                        </td>
+                        <td>
+                            <input type="checkbox" name="horariosModel[@((int)i)].AlmocoLivre" class="tol" />
+                        </td>
+                        <td>
+                            <input type="checkbox" name="horariosModel[@((int)i)].Folga" class="tol" />
+                        </td>
+                        <td>
+                            <input type="checkbox" name="horariosModel[@((int)i)].Neutro" class="tol" />
+                        </td>
+                    </tr>
+                 } 
+
+            </tbody>
+        </table>
+        <div class="form-footer">
+
+            <button type="submit" class="btn-salvar" id="salvar">
+                Salvar
+            </button>
+
+            <a asp-action="Index" class="btn-cancelar">
+                Cancelar
+            </a>
+
+        </div>
+    </div>
+</div>
+</form>
+<script>
+    function placeCaretAtEnd(el) {
+        el.focus();
+        const range = document.createRange();
+        const sel = window.getSelection();
+        range.selectNodeContents(el);
+        range.collapse(false);
+        sel.removeAllRanges();
+        sel.addRange(range);
+    }
+
+    function render(el, numbers) {
+        let text = numbers;
+
+        if (numbers.length >= 3) {
+            text = numbers.slice(0, 2) + ":" + numbers.slice(2);
+        }
+
+        el.innerText = text;
+
+        const hidden = el.nextElementSibling;
+        if (hidden) {
+            hidden.value = text;
+        }
+
+        placeCaretAtEnd(el);
+    }
+
+
+        const celula = document.querySelectorAll(".editavel");
+        celula.forEach((cada, index) => {
+
+        cada.addEventListener('keydown', function(e) {
+            let numbers = this.innerText.replace(/\D/g, "");
+            const proxima = celula[index + 1]; // Definida aqui para todos usarem
+            const anterior = celula[index - 1];
+
+            // 1. Backspace customizado
+            if (e.key === "Backspace") {
+                e.preventDefault();
+                numbers = numbers.slice(0, -1);
+                render(this, numbers);
+                return; // Interrompe para não executar o resto
+            }
+
+            // 2. Tecla Enter e Tab
+            if (e.key === 'Enter' || e.key === 'Tab') {
+                    e.preventDefault();
+                if (this.innerText.length < 5 && this.innerText.length > 0 && cada.id !== "tolerancia") {
+                    alert('Digite um Horario Válido EX: "08:00"');
+                    e.preventDefault();
+                    return;
+                }
+                if (e.key === 'Enter') e.preventDefault();
+            
+                if (proxima) proxima.focus();
+                else this.blur();
+            }
+
+            // 3. Setas Direita/Esquerda (Corrigido e,key para e.key)
+            if (e.key === "ArrowRight") {
+                e.preventDefault();
+                if (proxima) proxima.focus();
+            }
+
+            if (e.key === "ArrowLeft") { // Corrigido de e,key para e.key
+                e.preventDefault();
+
+                if (anterior) anterior.focus();
+            }
+
+            // 4. Bloqueio de Teclas
+            const teclasPermitidas = ['Backspace', 'Tab', 'Enter', 'ArrowLeft', 'ArrowRight', 'Delete'];
+            if (!/[0-9]/.test(e.key) && !teclasPermitidas.includes(e.key)) {
+                e.preventDefault();
+                return;
+            }
+
+            // 5. Limite de caracteres (evita passar de 00:00)
+            if (/[0-9]/.test(e.key) && numbers.length >= 4) {
+                e.preventDefault();
+            }
+        });
+
+        // Centralize a lógica de máscara no INPUT ou use o BLUR para salvar
+        cada.addEventListener('input', function() {
+            let numbers = this.innerText.replace(/\D/g, "");
+            if (numbers.length > 4) numbers = numbers.substring(0, 4);
+        
+            // Aplica a máscara visual
+            let text = numbers;
+            if (numbers.length >= 3) {
+                text = numbers.slice(0, 2) + ":" + numbers.slice(2);
+            }
+
+            if (this.innerText !== text) {
+                this.innerText = text;
+                placeCaretAtEnd(this);
+            }
+
+            // Sincroniza com o input do C#
+            const inputList = document.querySelectorAll(".input");
+            if (inputList[index]) {
+                
+                inputList[index].value = text;
+            }
+        });
+    });
+</script>

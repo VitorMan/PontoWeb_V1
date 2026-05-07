@@ -1,0 +1,72 @@
+﻿@model PontoWeb.ViewModels.ImportacaoAFDViewModel
+
+<h1>Importar</h1>
+
+<div class="card">
+
+    <div class="card-header">
+        <i class="fa fa-file"></i> IMPORTAR ARQUIVO AFD
+    </div>
+
+    <div class="tabs">
+        <button class="tab active">IMPORTAÇÃO</button>
+        @* <button class="tab">HISTÓRICO</button> *@
+    </div>
+    <form asp-action="Importar" method="post" enctype="multipart/form-data">
+        <div class="card-body">
+
+            <!-- Upload -->
+            <div class="form-group row">
+                <label class="col-label">Arquivo AFD</label>
+
+                <div class="input-file">
+                        <input asp-for="Arquivo" id="arquivo" type="file" placeholder="Selecione um arquivo..." readonly />
+                
+                </div>
+            </div>
+
+            <!-- Visualização -->
+            <div class="form-group">
+                <label>Visualização do Arquivo</label>
+
+
+                @* Puxa a PartialView Pelo Id *@
+                <div id="preview-box" class="preview-box">
+                  
+                </div>
+            </div>
+
+            <div class="form-group row">
+                <label class="col-label">Associar ao Equipamento</label>
+
+                <select class="select">
+                    <option>Selecione um equipamento</option>
+                </select>
+            </div>
+
+            <!-- Botão -->
+            <div class="form-group">
+                <button type="submit" class="btn-primary">Importar</button>
+            </div>
+
+        </div>
+    </form>
+</div>
+<script>
+    document.getElementById("arquivo").addEventListener("change", function () {
+        let fileInput = this;
+        let formData = new FormData();
+
+        formData.append("Arquivo", fileInput.files[0]);
+
+        fetch('/Importar/Preview', {
+            method: 'POST',
+            body: formData
+        })
+            .then(response => response.text())
+            .then(html => {
+                document.getElementById("preview-box").innerHTML = html;
+            });
+        });
+</script>
+

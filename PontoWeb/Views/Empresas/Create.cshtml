@@ -1,0 +1,184 @@
+﻿@model PontoWeb.Models.EmpresasModel
+
+@{
+    ViewData["Title"] = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@{
+    ViewData["Title"] = "Empresa";
+}
+
+<div class="form-container">
+
+    <div class="form-header">
+        <span class="icon">🏢</span>
+        <h2>EMPRESA</h2>
+    </div>
+
+    <form asp-action="Create" method="post"> @* enctype="multipart/form-data" *@
+        <div asp-validation-summary="All" class="required"></div>
+        <!-- DADOS IDENTIFICAÇÃO -->
+        <h3 class="section-title">DADOS DE IDENTIFICAÇÃO</h3>
+        <div>
+            <label>Nome *</label>
+        </div>
+        <div  class="form-row">
+            <input  asp-for="NomeFantasia" class="input-lg" />
+            <span class="required" asp-validation-for="NomeFantasia">testando</span>
+        </div>
+
+        <div class="form-row-inline">
+            <div>
+                <label>Tipo</label>
+                <select id="tipo" onselect="CpfCnpj()" @* asp-for="TipoDocumento" *@>
+                    <option selected value="0">CNPJ</option>
+                    <option value="1">CPF</option>
+                </select>
+            </div>
+
+            <div>
+                <label>CNPJ<span  class="required">*</span></label>
+                <input id="CNPJ" asp-for="Cnpj" />
+            </div>
+            <div>
+                <label>CPF<span class="required">*</span></label>
+                <input id="CPF" asp-for="Cpf" />
+            </div>
+
+            
+        </div>
+        <div class="form-row">
+            <label>Inscrição <span class="required"></span></label>
+            <input asp-for="Incricao" />
+        </div>
+
+        <!-- DADOS GENÉRICOS -->
+        <h3 class="section-title">DADOS GENÉRICOS</h3>
+
+
+        <div class="form-row">
+            <label>Endereço <span class="required">*</span></label>
+            <input asp-for="EnderecoEmpresa.EnderecoCompleto" />
+        </div>
+
+        <div class="form-row">
+            <label>Bairro <span class="required">*</span></label>
+            <input asp-for="EnderecoEmpresa.Bairro" />
+        </div>
+
+        <div class="form-row">
+            <label>Cidade <span class="required">*</span></label>
+            <input asp-for="EnderecoEmpresa.Cidade" />
+        </div>
+
+        <div class="form-row-inline">
+            <div>
+                <label>CEP <span class="required">*</span></label>
+                <input asp-for="EnderecoEmpresa.Cep" />
+            </div>
+
+            <div>
+                <label>Estado <span class="required">*</span></label>
+                <input asp-for="EnderecoEmpresa.Estado" />
+            </div>
+
+            <div>
+                <label>País</label>
+                <input asp-for="EnderecoEmpresa.Pais" value="Brasil" />
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div>
+                <label>Telefone</label>
+                <input asp-for="Telefone" />
+            </div>
+        </div>
+
+        <!-- RESPONSÁVEL -->
+        <h3 class="section-title">RESPONSÁVEL</h3>
+
+        <div class="form-row">
+            <label>Responsável Nome <span class="required">*</span></label>
+            <input asp-for="Responsavel" />
+        </div>
+
+        <div class="form-row">
+            <label>Responsável Cargo <span class="required">*</span></label>
+            <input asp-for="CargoResponsavel" />
+        </div>
+
+        <div class="form-row">
+            <label>Responsável Email <span class="required">*</span></label>
+            <input asp-for="EmailResponsavel" />
+        </div>
+
+        <div class="form-row">
+            <label>Email Empresarial<span class="required">*</span></label>
+            <input asp-for="Email" />
+        </div>
+        <div class="form-row"></div>
+        <div class="form-row">
+            <label>N° da folha<span class="required"></span></label>
+            <input asp-for="NFolhaEmpresa" />
+        </div>
+
+        <!-- LOGOTIPO -->
+        @* <h3 class="section-title">LOGOTIPO DE RELATÓRIOS</h3>
+
+        <div class="form-row">
+            <input type="file" name="Logo" />
+        </div> *@
+
+        <!-- BOTÕES -->
+        <div class="form-actions">
+            <button type="submit" class="btn-save">Salvar</button>
+            <a asp-action="Index" class="btn-cancel">Cancelar</a>
+        </div>
+    </form>
+</div>
+@section Scripts {
+     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");} 
+} 
+
+        <script>
+            const tipo = document.getElementById("tipo")
+            const cpf = document.getElementById("CPF")
+            const cnpj = document.getElementById("CNPJ")
+            switch(tipo.value){
+                    case "0":
+                        cpf.readOnly = true;
+                        cnpj.readOnly=false;
+
+                        cpf.value = "000.000.000-00";
+
+                        break;
+                    case "1":
+                        cnpj.readOnly= true;
+                        cpf.readOnly = false;
+
+                        cnpj.value = "00.000.000/0000-00";
+
+                        break;
+                }
+            tipo.addEventListener("change", function(){
+                switch(tipo.value){
+                    case "0":
+                        cpf.readOnly = true;
+                        cnpj.readOnly=false;
+
+                        cpf.value = "000.000.000-00";
+
+                        break;
+                    case "1":
+                        cnpj.readOnly= true;
+                        cpf.readOnly = false;
+
+                        cnpj.value = "00.000.000/0000-00";
+
+                        break;
+                }
+            });
+
+        </script>

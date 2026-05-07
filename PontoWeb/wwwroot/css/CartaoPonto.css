@@ -1,0 +1,54 @@
+table {
+        border-collapse: collapse;
+        width: 100%;
+        font-family: Arial, sans-serif;
+    }
+    .editavel, th{
+        border: 2px, solid, #d4d4d4;
+        padding: 5px;
+        text-align: left;
+        width: 3%;
+    }
+    /*tr:nth-child(even) {background-color: #f9f9f9;} /* Linhas zebradas */
+    select{
+        background-color: #ffffff;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 5px 15px;
+        font-size: 16px;
+        color: #333;
+        appearance: none; /* Remove a seta padrão do navegador */
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        width: 100%;
+        cursor: pointer;
+        /* Adiciona uma nova seta (opcional) */
+        background-image: url('data:image/svg+xml;charset=US-ASCII,<svg%20xmlns%3D"http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg"%20width%3D"292.4"%20height%3D"292.4"><path%20fill%3D"%23333"%20d%3D"M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z"%2F><%2Fsvg>');
+        background-repeat: no-repeat;
+        background-position: right 15px top 50%;
+        background-size: 12px auto;
+    }
+    .data, .matricula {
+        background-color: #ffffff; /* Fundo branco puro */
+        border: 1px solid #e0e0e0; /* Borda cinza bem clara */
+        border-radius: 8px; /* Cantos arredondados */
+        padding: 5px 15px; /* Espaçamento interno */
+        font-family: Arial, sans-serif;
+        color: #333; /* Texto escuro para contraste */
+        outline: none;
+        transition: all 0.3s ease;
+    }
+
+    .data:focus {
+        border-color: #b0b0b0; /* Borda um pouco mais escura ao clicar */
+        box-shadow: 0 0 5px rgba(0,0,0,0.05); /* Sombra suave */
+    }
+td {
+    width: 7%;
+    text-align: center;
+}
+.check {
+    width: min-content;
+    border: 2px solid #e0e0e0;
+    text-align: center;
+}

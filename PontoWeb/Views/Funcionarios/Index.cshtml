@@ -1,0 +1,148 @@
+﻿@model IEnumerable<PontoWeb.Models.FuncionariosModel>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- HEADER -->
+<div class="list-container">
+    <div class="list-header">
+        <div class="actions">
+            <a asp-action="Create" class="btn btn-add">＋</a>
+            <button form="delete" asp-action="Delete" type="submit" onclick="return confirm('Tem certeza que deseja Excluir ?')" class="btn btn-delete">－</button>
+        </div>
+    </div>
+    <!-- FILTROS -->
+    @* <div class="list-filters">
+        <div>
+            Mostrar
+            <select>
+                <option>10</option>
+                <option>25</option>
+                <option selected>50</option>
+                <option>100</option>
+            </select>
+            resultados por página
+        </div>
+        <!--BUSCA-->
+        <div class="search-box">
+            Buscar:
+            <input type="text" />
+        </div>
+    </div> *@
+    <!--TABELA-->
+    <div> <h1>Funcionários</h1></div>
+    <div class="table-wrapper">
+        <table class="table-list">
+            <thead>
+                <tr>
+                    <th class="check">
+                        <input type="checkbox" id="all" />
+                    </th>
+                    <th>
+                        Nome
+                    </th>
+                    <th>
+                        CPF
+                    </th>
+                    <th>
+                        PIS
+                    </th>
+
+                    <th>
+                       Matricula
+                    </th>
+                    <th>
+                        Cargo
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <form id="delete" asp-action="Delete" method="post">
+                    @foreach (var item in Model)
+                    {
+                    <tr>
+                        <td>
+                            <input type="checkbox" class="CheckId" name="Id" value="@item.Id" />
+                        </td>
+                        <td>
+                            <a class="Edit" asp-action="Edit" asp-route-id="@item.Id">
+                                @Html.DisplayFor(modelItem => item.Nome)
+                            </a>
+                        </td>
+                        <td>
+                            <a class="Edit" asp-action="Edit" asp-route-id="@item.Id">
+                                @Html.DisplayFor(modelItem => item.Cpf)
+                            </a>
+                        </td>
+                        <td>
+                            <a class="Edit" asp-action="Edit" asp-route-id="@item.Id">
+                                @Html.DisplayFor(modelItem => item.Pis)
+                            </a>
+                        </td>
+                        <td>
+                            <a class="Edit" asp-action="Edit" asp-route-id="@item.Id">
+                                @Html.DisplayFor(modelItem => item.Matricula)
+                            </a>
+                        </td>
+                        <td>
+                            <a class="Edit" asp-action="Edit" asp-route-id="@item.Id">
+                                @Html.DisplayFor(modelItem => item.Cargo.Descricao)
+                            </a>
+                        </td>
+                    </tr>
+                }
+                </form>
+            </tbody>
+        </table>
+    </div>
+
+    @* <!-- Teste Model/popup -->
+    <button type="button" class="btn btn-primary" id="btnAbrirModal">Abrir Pop-up</button>
+
+    <!-- Modal Estrutura -->
+        <div class="modal fade" id="meuModal" tabindex="-1" role="dialog">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Título</h5>
+                        <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
+                    </div>
+                    <div class="modal-body" id="conteudoModal">Carregando...</div>
+                </div>
+            </div>
+        </div> *@
+
+
+    <!-- PAGINAÇÃO -->
+    @* <div class="pagination">
+        <span>Mostrando 1 a 10 de 50 resultados.</span>
+
+        <div class="pages">
+            <button disabled>Primeiro</button>
+            <button disabled>Anterior</button>
+            <button class="active">1</button>
+            <button>Próximo</button>
+            <button>Último</button>
+        </div>
+    </div> *@
+</div>
+<script>
+    const checks = document.querySelectorAll(".CheckId");
+    const checkAll = document.getElementById("all");
+
+    checkAll.addEventListener("change", function(){
+        if(checkAll.checked == true){
+            checks.forEach(checkbox => {
+                checkbox.checked = true;
+            });
+        }else{
+             checks.forEach(checkbox => {
+                checkbox.checked = false;
+            });
+        }
+    });
+
+
+</script>
